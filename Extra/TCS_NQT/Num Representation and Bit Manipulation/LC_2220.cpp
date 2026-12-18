@@ -4,11 +4,11 @@ using namespace std;
 class Solution {    // 2220. Minimum Bit Flips to Convert Number
 public:
     int minBitFlips(int start, int goal) {
-    // optimal: (bitwise, striver)
+    // optimal (modified striver):      s=1
         // 1> xor:
         int x = start ^ goal;
 
-        // 2> count 1's (odds):
+        // 2> count 1's (odds):     => T.C = log(start ^ goal) base 2   => MORE optimized
         int cnt = 0;
         while(x > 0){
             int rem = x % 2;
@@ -21,6 +21,13 @@ public:
 
             x /= 2;
         }
+
+        // // 2> (striver way):     => T.C = O(31)      => LESS optimized
+        // int cnt = 0;
+        // for(int i=0; i<=31; i++){
+        //     if((x & (1 << i)) != 0) cnt++;
+        // }
+
         return cnt;
     }
 };
@@ -32,8 +39,10 @@ int main(){
     return 0;
 }
 
+// =========== =========== ===========
 
-// // modified striver-way:
+
+// // my-way (modified striver): [Large code..]
 //     string decToBin(int n){   // helper
 //         if(n == 0) return "0";  // *U* edge case
 
@@ -62,7 +71,7 @@ int main(){
 //     }
 
 
-// ===========
+// =========== =========== ===========
 
 
 // // my-way + gpt:     [Large code..]
